@@ -2,400 +2,383 @@
 {% load static %}
 
 {% block extra_head %}
+<!-- Midtrans Snap JS -->
+<script src="{{ snap_js }}" data-client-key="{{ client_key }}"></script>
 <style>
-  .sandbox-container {
-    max-width: 680px;
-    margin: 0 auto;
+  .midtrans-wrap {
+    max-width: 760px;
+    margin: 10px auto 40px;
   }
-  .sandbox-card {
+  .midtrans-box {
     background: var(--cream);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     overflow: hidden;
   }
-  .sandbox-topbar {
-    background: var(--ink);
-    color: #f7efe4;
-    padding: 22px 28px;
+  .midtrans-header {
+    background: #002b49; /* Midtrans signature dark navy */
+    color: #ffffff;
+    padding: 24px 32px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
+    gap: 16px;
+    border-bottom: 3px solid var(--terra);
+  }
+  .midtrans-logo-group {
+    display: flex;
+    align-items: center;
     gap: 12px;
   }
-  .sandbox-badge-mode {
-    background: var(--gold);
-    color: var(--ink);
-    font-size: 9px;
+  .midtrans-logo-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background: #0077b6;
+    color: white;
+    display: grid;
+    place-items: center;
     font-weight: 800;
-    padding: 4px 10px;
-    border-radius: 999px;
-    letter-spacing: 0.08em;
+    font-size: 18px;
+  }
+  .midtrans-title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin: 0;
+  }
+  .midtrans-title small {
+    display: block;
+    font-size: 10px;
+    font-weight: 400;
+    color: #b0cddb;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
   }
-  .sandbox-amount {
-    font-family: var(--serif);
-    font-size: 1.6rem;
-    font-weight: 600;
-    color: #f7efe4;
+  .midtrans-mode-pill {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .midtrans-mode-pill.sandbox {
+    background: #ffc107;
+    color: #212529;
+  }
+  .midtrans-mode-pill.prod {
+    background: #10b981;
+    color: #ffffff;
   }
 
-  .sandbox-body {
-    padding: 30px;
+  .midtrans-body {
+    padding: 36px 32px;
   }
 
-  /* QRIS Box */
-  .qris-box {
-    text-align: center;
+  /* Order Summary Banner */
+  .order-summary-box {
     background: var(--paper);
-    border: 1px dashed var(--line);
+    border: 1px solid var(--line);
     border-radius: 16px;
-    padding: 24px;
-    margin: 20px 0;
-  }
-  .qris-qr-frame {
-    display: inline-block;
-    background: #ffffff;
-    padding: 16px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
-    border: 1px solid var(--line);
-  }
-  .qris-qr-svg {
-    width: 190px;
-    height: 190px;
-  }
-
-  /* VA Box */
-  .va-box {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 20px;
-    margin: 20px 0;
-  }
-  .va-number-row {
+    padding: 22px 26px;
+    margin-bottom: 28px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: #ffffff;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 12px 18px;
-    margin: 10px 0;
+    flex-wrap: wrap;
+    gap: 20px;
   }
-  .va-number-text {
-    font-size: 1.4rem;
-    font-weight: 800;
-    letter-spacing: 0.1em;
+  .order-summary-amount {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 600;
     color: var(--terra-dark);
-    font-family: monospace;
-  }
-  .btn-copy-va {
-    background: var(--cream);
-    color: var(--ink);
-    border: 1px solid var(--line);
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: 0.2s;
-  }
-  .btn-copy-va:hover {
-    background: var(--ink);
-    color: white;
   }
 
-  /* Credit Card Mock */
-  .cc-mock-card {
-    background: linear-gradient(135deg, #3d312a, #231914);
-    color: #ffffff;
-    border-radius: 16px;
-    padding: 24px;
-    margin: 18px 0;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-    position: relative;
-    overflow: hidden;
+  /* Snap CTA Section */
+  .snap-action-card {
+    text-align: center;
+    background: #ffffff;
+    border: 2px solid var(--terra);
+    border-radius: 18px;
+    padding: 36px 24px;
+    margin-bottom: 28px;
+    box-shadow: 0 10px 30px rgba(189, 101, 72, 0.08);
   }
-  .cc-chip {
-    width: 44px;
-    height: 32px;
-    background: linear-gradient(135deg, #d4af37, #f3e5ab);
-    border-radius: 6px;
-    margin: 16px 0;
-  }
-
-  /* Testing Panel */
-  .testing-panel {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 20px;
-    margin-top: 26px;
-  }
-  .testing-panel-title {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: var(--terra);
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .btn-sim-success {
-    background: var(--sage);
-    color: #ffffff;
-    padding: 10px 16px;
-    border-radius: 999px;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: .2s;
-  }
-  .btn-sim-success:hover { background: #63664d; }
-
-  .btn-sim-deny {
+  .btn-snap-pay {
     background: var(--terra);
     color: #ffffff;
-    padding: 10px 16px;
-    border-radius: 999px;
-    font-size: 10px;
+    font-size: 16px;
     font-weight: 700;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    text-decoration: none;
+    letter-spacing: 0.04em;
+    padding: 16px 36px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    transition: .2s;
+    gap: 12px;
+    transition: all 0.25s ease;
+    box-shadow: 0 8px 24px rgba(189, 101, 72, 0.35);
   }
-  .btn-sim-deny:hover { background: var(--terra-dark); }
+  .btn-snap-pay:hover {
+    background: var(--terra-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(189, 101, 72, 0.45);
+  }
+  .btn-snap-redirect {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: underline;
+    transition: color 0.2s;
+  }
+  .btn-snap-redirect:hover {
+    color: var(--terra);
+  }
 
-  .btn-sim-expire {
-    background: var(--ink);
-    color: #ffffff;
-    padding: 10px 16px;
-    border-radius: 999px;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    text-decoration: none;
+  /* Items Table */
+  .items-list {
+    margin-top: 24px;
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+  }
+  .item-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 13px;
+    border-bottom: 1px dashed var(--line);
+  }
+
+  /* Realtime Status Poller */
+  .status-badge-live {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    transition: .2s;
+    gap: 8px;
+    background: #fef3c7;
+    color: #92400e;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
   }
-  .btn-sim-expire:hover { background: #40322b; }
+  .status-pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #f59e0b;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+    70% { transform: scale(1.15); box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+  }
+
+  /* Dev simulator drawer */
+  .dev-drawer {
+    margin-top: 30px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 20px;
+  }
+  .dev-drawer summary {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
 </style>
 {% endblock %}
 
 {% block content %}
-<div class="sandbox-container">
-  
-  <div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
-    <a href="{% url 'lihat_keranjang' %}" class="btn-secondary" style="font-size: 10px;">← Batalkan &amp; Kembali</a>
-    <span style="font-size: 11px; color: var(--muted);">Order ID: <strong>{{ pesanan.nomor_pesanan }}</strong></span>
-  </div>
-
-  <div class="sandbox-card">
-    <!-- Topbar Gateway -->
-    <div class="sandbox-topbar">
-      <div>
-        <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
-          <span class="sandbox-badge-mode">Fintech Sandbox</span>
-          <span style="font-size: 11px; opacity: 0.8;">Lesaffrone Payment Simulation</span>
+<div class="midtrans-wrap">
+  <div class="midtrans-box">
+    <!-- Header Midtrans -->
+    <div class="midtrans-header">
+      <div class="midtrans-logo-group">
+        <div class="midtrans-logo-badge">M</div>
+        <div>
+          <h2 class="midtrans-title">Midtrans Payment Gateway</h2>
+          <small>Lesaffrone Artisan Bakery · Snap Checkout</small>
         </div>
-        <div style="font-size: 11px; opacity: 0.7;">Total Tagihan Pembayaran:</div>
-        <div class="sandbox-amount">Rp {{ pesanan.grand_total|floatformat:0 }}</div>
       </div>
-      <div style="text-align: right;">
-        <div style="font-size: 10px; opacity: 0.7; letter-spacing:.08em; text-transform:uppercase;">Sisa Waktu Pembayaran</div>
-        <div id="countdown" style="font-size: 1.3rem; font-weight: 700; font-family: monospace; color: var(--gold);">23:59:45</div>
+      <div>
+        {% if is_sandbox %}
+          <span class="midtrans-mode-pill sandbox">Midtrans Sandbox</span>
+        {% else %}
+          <span class="midtrans-mode-pill prod">Midtrans Official Secure</span>
+        {% endif %}
       </div>
     </div>
 
-    <div class="sandbox-body">
-      <!-- Info Ringkas Pesanan -->
-      <div style="background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 20px;">
-        <div style="display:flex; justify-content:space-between; margin-bottom:4px; font-size:12px;">
-          <span style="color:var(--muted);">Nama Penerima:</span>
-          <strong>{{ pesanan.nama_pelanggan }}</strong>
+    <!-- Body -->
+    <div class="midtrans-body">
+      <!-- Rincian Pesanan -->
+      <div class="order-summary-box">
+        <div>
+          <span style="font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; display:block;">Nomor Pesanan</span>
+          <strong style="font-size:17px; font-family:monospace; color:var(--ink);">#{{ pesanan.nomor_pesanan }}</strong>
+          <span style="display:block; font-size:12px; color:var(--muted); margin-top:4px;">
+            Penerima: <b>{{ pesanan.nama_pelanggan }}</b> ({{ pesanan.telepon }})
+          </span>
         </div>
-        <div style="display:flex; justify-content:space-between; margin-bottom:4px; font-size:12px;">
-          <span style="color:var(--muted);">Kanal Pembayaran:</span>
-          <strong>{{ pesanan.get_metode_pembayaran_display }}</strong>
-        </div>
-        <div style="display:flex; justify-content:space-between; font-size:12px;">
-          <span style="color:var(--muted);">ID Transaksi Gateway:</span>
-          <code style="font-size: 11px; background:#fff; padding:2px 6px; border-radius:4px; border:1px solid var(--line);">{{ gateway.transaction_id }}</code>
+        <div style="text-align:right;">
+          <span style="font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; display:block;">Total Tagihan</span>
+          <div class="order-summary-amount">Rp {{ pesanan.grand_total|floatformat:0 }}</div>
+          <span class="status-badge-live" id="liveStatusBadge">
+            <span class="status-pulse"></span>
+            <span id="liveStatusText">Menunggu Pembayaran</span>
+          </span>
         </div>
       </div>
 
-      <!-- 1. CHANNEL QRIS / GOPAY -->
-      {% if pesanan.metode_pembayaran == 'qris' or pesanan.metode_pembayaran == 'gopay' %}
-      <div class="qris-box">
-        <div style="font-family:var(--serif); font-size: 16px; font-weight: 600; margin-bottom: 6px; color: var(--ink);">
-          Scan QRIS Sandbox Lesaffrone
-        </div>
-        <p class="body-copy" style="font-size: 12px; margin-bottom: 16px;">
-          Buka aplikasi e-wallet pilihan Anda (GoPay, OVO, ShopeePay, Dana, BCA Mobile) lalu pindai QR Code simulasi ini:
+      <!-- Snap Pay Call to Action -->
+      <div class="snap-action-card">
+        <span style="font-size:36px; display:block; margin-bottom:10px;">💳</span>
+        <h3 style="font-family:var(--serif); font-size:24px; font-weight:600; margin:0 0 10px; color:var(--ink);">
+          Lanjutkan Pembayaran via Midtrans
+        </h3>
+        <p style="color:var(--muted); font-size:13px; max-width:480px; margin:0 auto 24px; line-height:1.6;">
+          Pilih metode pembayaran favorit Anda di jendela Midtrans (QRIS, GoPay, ShopeePay, Virtual Account BCA / Mandiri / BRI / BNI, Kartu Kredit, atau Gerai Retail).
         </p>
 
-        <div class="qris-qr-frame">
-          <!-- QRIS SVG Mockup -->
-          <svg class="qris-qr-svg" viewBox="0 0 100 100">
-            <!-- Outer borders -->
-            <rect x="0" y="0" width="100" height="100" fill="white"/>
-            <!-- Top Left Finder Pattern -->
-            <rect x="8" y="8" width="24" height="24" fill="#2d211b"/>
-            <rect x="12" y="12" width="16" height="16" fill="white"/>
-            <rect x="16" y="16" width="8" height="8" fill="#bd6548"/>
-            <!-- Top Right Finder Pattern -->
-            <rect x="68" y="8" width="24" height="24" fill="#2d211b"/>
-            <rect x="72" y="12" width="16" height="16" fill="white"/>
-            <rect x="76" y="16" width="8" height="8" fill="#bd6548"/>
-            <!-- Bottom Left Finder Pattern -->
-            <rect x="8" y="68" width="24" height="24" fill="#2d211b"/>
-            <rect x="12" y="72" width="16" height="16" fill="white"/>
-            <rect x="16" y="76" width="8" height="8" fill="#bd6548"/>
-            <!-- Random Mock QR Blocks -->
-            <rect x="38" y="10" width="6" height="6" fill="#2d211b"/>
-            <rect x="48" y="14" width="8" height="6" fill="#2d211b"/>
-            <rect x="38" y="22" width="6" height="10" fill="#2d211b"/>
-            <rect x="10" y="38" width="10" height="6" fill="#2d211b"/>
-            <rect x="24" y="42" width="8" height="8" fill="#2d211b"/>
-            <rect x="38" y="38" width="24" height="24" fill="#bd6548" rx="4"/>
-            <text x="50" y="53" font-size="9" font-family="serif" font-weight="bold" fill="white" text-anchor="middle">L</text>
-            <rect x="68" y="38" width="8" height="12" fill="#2d211b"/>
-            <rect x="80" y="44" width="10" height="6" fill="#2d211b"/>
-            <rect x="38" y="68" width="12" height="6" fill="#2d211b"/>
-            <rect x="54" y="72" width="8" height="12" fill="#2d211b"/>
-            <rect x="68" y="68" width="6" height="16" fill="#2d211b"/>
-            <rect x="78" y="74" width="12" height="8" fill="#2d211b"/>
-          </svg>
+        <!-- Tombol Utama Snap -->
+        <button type="button" class="btn-snap-pay" id="payButton" onclick="triggerSnapPayment()">
+          <span>🔒</span> Bayar Sekarang dengan Midtrans
+        </button>
+
+        <div>
+          {% if redirect_url %}
+            <a href="{{ redirect_url }}" target="_blank" class="btn-snap-redirect" rel="noopener">
+              Jika pop-up tidak muncul, klik di sini untuk membuka halaman Midtrans di tab baru ↗
+            </a>
+          {% endif %}
         </div>
 
-        <div style="margin-top: 14px; font-size: 11px; color: var(--muted);">
-          NMID: <strong>ID1020261188990</strong> · Lesaffrone Merchant
+        <div style="margin-top: 20px;">
+          <button type="button" onclick="checkPaymentStatus()" class="btn btn-outline btn-small" style="padding:6px 16px; font-size:10px;">
+            🔄 Cek Status Pembayaran (Midtrans API)
+          </button>
         </div>
       </div>
-      {% endif %}
 
-      <!-- 2. CHANNEL VIRTUAL ACCOUNT -->
-      {% if 'va_' in pesanan.metode_pembayaran %}
-      <div class="va-box">
-        <div style="font-size: 10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color: var(--muted); margin-bottom: 4px;">
-          Nomor Virtual Account {{ gateway.bank|upper }} (Sandbox)
+      <!-- Rincian Item Roti -->
+      <div class="items-list">
+        <h4 style="font-family:var(--serif); font-size:16px; margin:0 0 14px; color:var(--ink);">Daftar Roti &amp; Pastry Dipesan</h4>
+        {% for it in items %}
+          <div class="item-row">
+            <span>{{ it.jumlah }}x <b>{{ it.nama_produk }}</b></span>
+            <span>Rp {{ it.subtotal|floatformat:0 }}</span>
+          </div>
+        {% endfor %}
+        <div class="item-row" style="color:var(--muted);">
+          <span>Ongkos Kirim</span>
+          <span>{% if pesanan.ongkir > 0 %}Rp {{ pesanan.ongkir|floatformat:0 }}{% else %}GRATIS{% endif %}</span>
         </div>
-        
-        <div class="va-number-row">
-          <span class="va-number-text" id="vaText">{{ gateway.va_number }}</span>
-          <button type="button" class="btn-copy-va" onclick="copyVA()">Salin No. VA</button>
-        </div>
-
-        <div style="font-size: 12px; color: var(--muted); line-height: 1.6; margin-top: 10px;">
-          <strong>Petunjuk Pembayaran:</strong>
-          <ol style="margin-left: 20px; margin-top: 6px;">
-            <li>Buka Mobile Banking {{ gateway.bank }} atau ATM terdekat.</li>
-            <li>Pilih menu <strong>Transfer &rarr; Virtual Account</strong>.</li>
-            <li>Masukkan nomor VA di atas dan konfirmasi tagihan <strong>Lesaffrone Bakery</strong>.</li>
-            <li>Pada mode sandbox ini, Anda dapat langsung menekan tombol simulasi di bawah untuk verifikasi instan.</li>
-          </ol>
+        <div class="item-row" style="font-weight:700; font-size:14px; border-bottom:none; padding-top:12px; color:var(--terra-dark);">
+          <span>Total Akhir</span>
+          <span>Rp {{ pesanan.grand_total|floatformat:0 }}</span>
         </div>
       </div>
-      {% endif %}
 
-      <!-- 3. CHANNEL KARTU KREDIT / DEBIT -->
-      {% if pesanan.metode_pembayaran == 'kartu_kredit' %}
-      <div>
-        <div class="cc-mock-card">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-size:10px; letter-spacing:0.12em; text-transform:uppercase; opacity:.8;">SANDBOX TEST CARD</span>
-            <span style="font-size:1.1rem; font-weight:800;">VISA</span>
-          </div>
-          <div class="cc-chip"></div>
-          <div style="font-size: 1.25rem; font-family: monospace; letter-spacing: 0.15em; margin-bottom: 12px;">
-            4111 2222 3333 4444
-          </div>
-          <div style="display: flex; justify-content: space-between; font-size: 10px; opacity:.85;">
-            <span>HOLDER: {{ pesanan.nama_pelanggan|upper }}</span>
-            <span>EXPIRES: 12/28</span>
-          </div>
-        </div>
-
-        <div class="form-grid">
-          <div class="form-group">
-            <label>Nomor Kartu Test Sandbox</label>
-            <input type="text" class="form-control" value="4111 2222 3333 4444" readonly>
-          </div>
-          <div class="form-group">
-            <label>Masa Berlaku &amp; CVV</label>
-            <input type="text" class="form-control" value="12/28 - CVV: 123" readonly>
-          </div>
-        </div>
-      </div>
-      {% endif %}
-
-      <!-- ── TESTING SANDBOX SIMULATOR CONTROLS ── -->
-      <div class="testing-panel">
-        <div class="testing-panel-title">
-          <span>🧪</span> PANEL PENGUJIAN GATEWAY (SIMULATOR ACTIONS)
-        </div>
-        <p class="body-copy" style="font-size: 12px; margin-bottom: 16px;">
-          Sebagai penguji sistem, Anda dapat menguji respons sistem secara langsung dengan menekan salah satu tombol simulasi berikut:
+      {% if request.user.is_staff or request.user.is_superuser %}
+      <!-- Opsi Simulasi untuk Pengujian Developer -->
+      <details class="dev-drawer">
+        <summary>🛠️ Pengujian Sandbox / Developer Simulation Mode</summary>
+        <p style="font-size:11px; color:var(--muted); margin:10px 0 12px; line-height:1.6;">
+          Untuk pengujian lokal cepat tanpa perlu menyelesaikan pembayaran asli di Midtrans, Anda dapat menggunakan tombol simulasi berikut:
         </p>
-
-        <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
-          <a href="{% url 'payment_simulate_action' pesanan.id 'success' %}" class="btn-sim-success" onclick="return confirm('Simulasikan pembayaran BERHASIL? Pesanan akan diubah menjadi Lunas & stok dipotong.');">
-            ✅ Simulasikan Bayar Berhasil (Settlement)
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="{% url 'payment_simulate_action' pesanan.id 'success' %}" class="btn btn-small" style="background:#10b981; border-color:#10b981; color:white; font-size:10px; padding:6px 12px;">
+            ✓ Simulasi Bayar Berhasil (Settlement)
           </a>
-
-          <a href="{% url 'payment_simulate_action' pesanan.id 'deny' %}" class="btn-sim-deny" onclick="return confirm('Simulasikan pembayaran DITOLAK / GAGAL?');">
-            ❌ Simulasikan Gagal (Deny)
+          <a href="{% url 'payment_simulate_action' pesanan.id 'deny' %}" class="btn btn-small btn-outline" style="color:#ef4444; border-color:#ef4444; font-size:10px; padding:6px 12px;">
+            ✕ Simulasi Pembayaran Gagal
           </a>
-
-          <a href="{% url 'payment_simulate_action' pesanan.id 'expire' %}" class="btn-sim-expire" onclick="return confirm('Simulasikan pembayaran KADALUARSA?');">
-            ⏳ Simulasikan Expired
+          <a href="{% url 'payment_simulate_action' pesanan.id 'expire' %}" class="btn btn-small btn-outline" style="color:#f59e0b; border-color:#f59e0b; font-size:10px; padding:6px 12px;">
+            ⏳ Simulasi Kadaluarsa
           </a>
         </div>
-      </div>
+      </details>
+      {% endif %}
     </div>
   </div>
 </div>
 
 <script>
-  function copyVA() {
-    const text = document.getElementById('vaText').innerText;
-    navigator.clipboard.writeText(text).then(() => {
-      alert('Nomor Virtual Account berhasil disalin: ' + text);
-    });
+  const snapToken = "{{ snap_token }}";
+  const redirectUrl = "{{ redirect_url }}";
+  const checkStatusUrl = "{% url 'payment_midtrans_check_status' pesanan.id %}";
+  const finishUrl = "{% url 'payment_midtrans_finish' pesanan.id %}";
+
+  function triggerSnapPayment() {
+    if (snapToken && !snapToken.startsWith('MIDTRANS-DEV-') && window.snap) {
+      window.snap.pay(snapToken, {
+        onSuccess: function(result) {
+          console.log('Snap Success:', result);
+          window.location.href = finishUrl + '?transaction_status=settlement&order_id=' + (result.order_id || '{{ pesanan.nomor_pesanan }}');
+        },
+        onPending: function(result) {
+          console.log('Snap Pending:', result);
+          document.getElementById('liveStatusText').textContent = 'Menunggu Penyelesaian Pembayaran';
+          alert('Pembayaran pending. Silakan selesaikan pembayaran sesuai petunjuk.');
+        },
+        onError: function(result) {
+          console.log('Snap Error:', result);
+          alert('Pembayaran gagal atau dibatalkan.');
+        },
+        onClose: function() {
+          console.log('Customer closed popup without finishing payment');
+        }
+      });
+    } else if (redirectUrl && redirectUrl.startsWith('http')) {
+      window.location.href = redirectUrl;
+    } else {
+      alert('⚠️ Token Snap Midtrans belum tersedia atau Server Key Sandbox belum valid.');
+    }
   }
 
-  // Simple countdown timer
-  let totalSeconds = 24 * 3600 - 15;
-  const timerElem = document.getElementById('countdown');
-  if (timerElem) {
-    setInterval(() => {
-      totalSeconds--;
-      if (totalSeconds <= 0) totalSeconds = 0;
-      const h = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
-      const m = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
-      const s = String(totalSeconds % 60).padStart(2, '0');
-      timerElem.innerText = `${h}:${m}:${s}`;
-    }, 1000);
+  // Cek Status Pembayaran AJAX
+  function checkPaymentStatus() {
+    const badgeText = document.getElementById('liveStatusText');
+    badgeText.textContent = 'Memeriksa Midtrans...';
+
+    fetch(checkStatusUrl)
+      .then(res => res.json())
+      .then(data => {
+        if (data.status === 'settlement' || data.status === 'capture') {
+          badgeText.textContent = 'LUNAS (Settlement)';
+          alert('🎉 Pembayaran Berhasil Terkonfirmasi!');
+          window.location.href = data.redirect || "{% url 'order_invoice' pesanan.id %}";
+        } else {
+          badgeText.textContent = 'Status: ' + (data.status || 'Pending');
+          alert(data.message || 'Status belum berubah. Menunggu pembayaran dari pembeli.');
+        }
+      })
+      .catch(err => {
+        console.error('Check status error:', err);
+        badgeText.textContent = 'Menunggu Pembayaran';
+      });
   }
+
+  // Auto trigger Snap jika pengguna pertama kali mendarat di halaman ini
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+      if (snapToken && !snapToken.startsWith('MIDTRANS-DEV-') && window.snap) {
+        triggerSnapPayment();
+      }
+    }, 700);
+  });
 </script>
 {% endblock %}

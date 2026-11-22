@@ -311,5 +311,21 @@ class TransaksiPaymentGateway(models.Model):
     settled_at = models.DateTimeField(null=True, blank=True)
     expired_at = models.DateTimeField(null=True, blank=True)
 
+    @property
+    def snap_token(self):
+        return self.va_number or ''
+
+    @snap_token.setter
+    def snap_token(self, val):
+        self.va_number = val
+
+    @property
+    def redirect_url(self):
+        return self.qr_string or ''
+
+    @redirect_url.setter
+    def redirect_url(self, val):
+        self.qr_string = val
+
     def __str__(self):
         return f"{self.transaction_id} [{self.get_status_transaksi_display()}] - {self.pesanan.nomor_pesanan}"

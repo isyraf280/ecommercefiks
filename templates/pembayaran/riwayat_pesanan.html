@@ -183,8 +183,8 @@
 
         <div style="display:flex; gap:10px;">
           {% if pesanan.status == 'menunggu_pembayaran' %}
-          <a href="{% url 'payment_sandbox' pesanan.id %}" class="btn btn-primary" style="background:var(--terra); border-color:var(--terra); padding:8px 14px; font-size:9px;">
-            Bayar Sandbox →
+          <a href="{% url 'payment_midtrans' pesanan.id %}" class="btn btn-primary" style="background:var(--terra); border-color:var(--terra); padding:8px 14px; font-size:9px;">
+            Bayar Midtrans →
           </a>
           {% endif %}
           <a href="{% url 'order_invoice' pesanan.id %}" class="btn-secondary" style="padding:8px 14px; font-size:9px;">

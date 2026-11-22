@@ -29,8 +29,12 @@ urlpatterns += [
     path('beli-sekarang/<slug:slug>/', views_payment.beli_sekarang, name='beli_sekarang'),
     path('checkout/', views_payment.checkout_view, name='checkout'),
 
-    # ── SANDBOX PAYMENT GATEWAY ──
-    path('payment/sandbox/<uuid:order_id>/', views_payment.payment_sandbox_view, name='payment_sandbox'),
+    # ── MIDTRANS PAYMENT GATEWAY ──
+    path('payment/midtrans/<uuid:order_id>/', views_payment.payment_midtrans_view, name='payment_midtrans'),
+    path('payment/midtrans/<uuid:order_id>/finish/', views_payment.payment_midtrans_finish, name='payment_midtrans_finish'),
+    path('payment/midtrans/<uuid:order_id>/check/', views_payment.payment_midtrans_check_status, name='payment_midtrans_check_status'),
+    path('payment/midtrans/notification/', views_payment.midtrans_notification_webhook, name='midtrans_notification'),
+    path('payment/sandbox/<uuid:order_id>/', views_payment.payment_midtrans_view, name='payment_sandbox'),
     path('payment/sandbox/<uuid:order_id>/action/<str:action>/', views_payment.payment_simulate_action, name='payment_simulate_action'),
     path('pesanan/invoice/<uuid:order_id>/', views_payment.order_invoice_view, name='order_invoice'),
     path('pesanan/riwayat/', views_payment.riwayat_pesanan_view, name='riwayat_pesanan'),

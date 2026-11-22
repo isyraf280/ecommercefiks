@@ -2,252 +2,461 @@
 {% load static %}
 
 {% block extra_head %}
+<!-- Midtrans Snap SDK -->
+<script src="{{ snap_js }}" data-client-key="{{ client_key }}"></script>
 <style>
-  .checkout-grid {
+  .checkout-page-wrap {
+    max-width: 1180px;
+    margin: 0 auto 50px;
+  }
+  .checkout-layout {
     display: grid;
-    grid-template-columns: 1fr 380px;
-    gap: 32px;
+    grid-template-columns: 1fr 390px;
+    gap: 36px;
     align-items: start;
   }
-  @media (max-width: 860px) {
-    .checkout-grid { grid-template-columns: 1fr; }
+  @media (max-width: 920px) {
+    .checkout-layout {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
   }
 
-  /* Payment Method Radio Cards */
-  .pay-option-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 14px;
-    margin-top: 14px;
-  }
-  .pay-option-card {
+  /* Clean Artisan Form Card */
+  .checkout-card {
+    background: var(--cream);
     border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 16px;
-    cursor: pointer;
+    border-radius: var(--radius);
+    padding: 36px 32px;
+    box-shadow: 0 8px 30px rgba(62, 43, 30, 0.04);
+  }
+  .checkout-card-header {
+    margin-bottom: 26px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .checkout-card-header h2 {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0 0 6px;
     display: flex;
     align-items: center;
-    gap: 14px;
-    transition: 0.2s ease;
-    background: var(--paper);
+    gap: 10px;
   }
-  .pay-option-card:hover {
-    border-color: var(--terra);
-    background: var(--cream);
-  }
-  .pay-option-card.selected {
-    border-color: var(--terra);
-    background: #fffdf8;
-    box-shadow: 0 4px 15px rgba(189, 101, 72, 0.12);
-  }
-  .pay-option-card input[type="radio"] {
-    width: 18px;
-    height: 18px;
-    accent-color: var(--terra);
-  }
-  .pay-icon {
-    font-size: 1.6rem;
-    min-width: 32px;
-    text-align: center;
+  .checkout-card-header p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0;
   }
 
-  .item-mini {
+  /* Clean Form Fields */
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 600px) {
+    .form-row-2 { grid-template-columns: 1fr; gap: 16px; }
+  }
+  .form-group-clean {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+  }
+  .form-label-clean {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+    display: flex;
+    justify-content: space-between;
+  }
+  .form-label-clean span.req {
+    color: var(--terra);
+    margin-left: 3px;
+  }
+  .form-label-clean small {
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 11px;
+  }
+  .form-input-clean,
+  .form-textarea-clean {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #ffffff;
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--ink);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    box-sizing: border-box;
+  }
+  .form-input-clean:focus,
+  .form-textarea-clean:focus {
+    border-color: var(--terra);
+    box-shadow: 0 0 0 3px rgba(189, 101, 72, 0.12);
+    background: #fffdfb;
+  }
+  .form-textarea-clean {
+    resize: vertical;
+    min-height: 90px;
+    line-height: 1.6;
+  }
+
+  /* Midtrans Notice Banner */
+  .midtrans-info-banner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #fdfaf6;
+    border: 1.5px dashed var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-top: 10px;
+  }
+  .midtrans-info-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #002b49;
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* Sidebar Ringkasan Belanja */
+  .sidebar-summary {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    box-shadow: 0 8px 30px rgba(62, 43, 30, 0.04);
+    position: sticky;
+    top: 96px;
+  }
+  .summary-header {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0 0 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .summary-item-list {
+    max-height: 250px;
+    overflow-y: auto;
+    margin-bottom: 18px;
+    padding-right: 4px;
+  }
+  .summary-item {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--line);
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--line);
   }
-  .item-mini-img {
+  .summary-item:last-child {
+    border-bottom: none;
+  }
+  .summary-img {
     width: 48px;
     height: 48px;
     border-radius: 8px;
     object-fit: cover;
     background: var(--paper-2);
     border: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+  .summary-calc-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .summary-calc-row strong {
+    color: var(--ink);
+  }
+  .summary-total-row {
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+    margin-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .summary-total-amount {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--terra-dark);
+  }
+  .btn-submit-checkout {
+    width: 100%;
+    margin-top: 20px;
+    background: var(--terra);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 15px 24px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.25s ease;
+    box-shadow: 0 6px 20px rgba(189, 101, 72, 0.28);
+  }
+  .btn-submit-checkout:hover {
+    background: var(--terra-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(189, 101, 72, 0.4);
   }
 </style>
 {% endblock %}
 
 {% block content %}
-<div class="page-header">
-  <div>
-    <span class="eyebrow" style="margin-bottom:6px;">Secure Order Checkout</span>
-    <h1>{{ heading }}</h1>
-    <p>Lengkapi informasi pengiriman dan tentukan metode pembayaran sandbox Anda.</p>
+<div class="checkout-page-wrap">
+  <div class="page-header" style="margin-bottom: 28px;">
+    <div>
+      <span class="eyebrow" style="margin-bottom:6px;">Artisan Bakery Checkout</span>
+      <h1>Konfirmasi &amp; Pengiriman</h1>
+      <p>Lengkapi informasi pengiriman roti hangat Anda sebelum melanjutkan ke pembayaran Midtrans.</p>
+    </div>
+    <a href="{% url 'lihat_keranjang' %}" class="btn-secondary">← Kembali ke Keranjang</a>
   </div>
-  <a href="{% url 'lihat_keranjang' %}" class="btn-secondary">← Kembali ke Keranjang</a>
+
+  <form method="post" id="checkoutForm">
+    {% csrf_token %}
+    <!-- Metode pembayaran default ke Midtrans Snap -->
+    <input type="hidden" name="metode_pembayaran" value="midtrans_snap" />
+
+    <div class="checkout-layout">
+      <!-- ── FORM DATA PENERIMA & ALAMAT ─────────────────── -->
+      <div>
+        <div class="checkout-card">
+          <div class="checkout-card-header">
+            <h2><span>📍</span> Data Penerima &amp; Alamat Pengiriman</h2>
+            <p>Pastikan nomor telepon/WhatsApp aktif agar kurir kami dapat mengonfirmasi pengantaran.</p>
+          </div>
+
+          <!-- Baris 1: Nama & No Telepon -->
+          <div class="form-row-2">
+            <div class="form-group-clean">
+              <label for="id_nama" class="form-label-clean">
+                <span>Nama Lengkap Penerima <span class="req">*</span></span>
+              </label>
+              <input type="text" id="id_nama" name="nama_pelanggan" class="form-input-clean" value="{{ initial_nama }}" required placeholder="Contoh: Alexandra Putri" />
+            </div>
+
+            <div class="form-group-clean">
+              <label for="id_telepon" class="form-label-clean">
+                <span>Nomor WhatsApp / HP <span class="req">*</span></span>
+              </label>
+              <input type="tel" id="id_telepon" name="telepon" class="form-input-clean" value="{{ initial_telp }}" required placeholder="Contoh: 081234567890" />
+            </div>
+          </div>
+
+          <!-- Baris 2: Alamat Email -->
+          <div class="form-group-clean">
+            <label for="id_email" class="form-label-clean">
+              <span>Alamat Email</span>
+              <small>Opsional · Untuk bukti invoice &amp; tanda terima</small>
+            </label>
+            <input type="email" id="id_email" name="email" class="form-input-clean" value="{{ initial_email }}" placeholder="nama@email.com" />
+          </div>
+
+          <!-- Baris 3: Alamat Pengiriman Lengkap -->
+          <div class="form-group-clean">
+            <label for="id_alamat" class="form-label-clean">
+              <span>Alamat Lengkap Pengiriman <span class="req">*</span></span>
+              <small>Nama jalan, nomor rumah, patokan, RT/RW, kelurahan</small>
+            </label>
+            <textarea id="id_alamat" name="alamat_pengiriman" rows="3" class="form-textarea-clean" required placeholder="Contoh: Jl. Roti Harum No. 18, RT 02/RW 04, Kel. Melati, Kec. Panakkukang (Pagar hitam samping kedai kopi)">{{ initial_alamat }}</textarea>
+          </div>
+
+          <!-- Baris 4: Catatan Pesanan -->
+          <div class="form-group-clean" style="margin-bottom: 0;">
+            <label for="id_catatan" class="form-label-clean">
+              <span>Catatan untuk Bakery</span>
+              <small>Opsional</small>
+            </label>
+            <input type="text" id="id_catatan" name="catatan" class="form-input-clean" placeholder="Contoh: Tolong potong roti tawar menjadi 10 irisan tipis" />
+          </div>
+
+          <!-- Informasi Pembayaran Midtrans Snap -->
+          <div class="midtrans-info-banner">
+            <div class="midtrans-info-icon">M</div>
+            <div>
+              <strong style="display:block; font-size:13px; color:var(--ink); margin-bottom:2px;">
+                Pembayaran Resmi Midtrans Sandbox
+              </strong>
+              <span style="font-size:12px; color:var(--muted); line-height:1.5; display:block;">
+                Setelah klik tombol di bawah, jendela pop-up Midtrans akan terbuka. Anda dapat memilih metode pembayaran: <strong>QRIS, GoPay, ShopeePay, Virtual Account BCA / Mandiri / BRI / BNI</strong>, atau <strong>Kartu Kredit</strong>.
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SIDEBAR RINGKASAN BELANJA ───────────────────── -->
+      <aside class="sidebar-summary">
+        <h3 class="summary-header">Ringkasan Belanja</h3>
+
+        <div class="summary-item-list">
+          {% for item in cart_items %}
+          <div class="summary-item">
+            {% if item.foto %}
+              <img src="{{ item.foto }}" alt="{{ item.nama }}" class="summary-img" />
+            {% else %}
+              <div class="summary-img" style="display:grid; place-items:center; font-size:1.4rem;">🍞</div>
+            {% endif %}
+            <div style="flex: 1; min-width: 0;">
+              <div style="font-family: var(--serif); font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ item.nama }}</div>
+              <div style="font-size: 11px; color: var(--muted); margin-top: 2px;">{{ item.jumlah }} x Rp {{ item.harga|floatformat:0 }}</div>
+            </div>
+            <div style="font-weight: 700; font-size: 13px; color: var(--ink); white-space: nowrap;">
+              Rp {{ item.subtotal|floatformat:0 }}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+
+        <div class="summary-calc-row">
+          <span>Subtotal Roti &amp; Pastry</span>
+          <strong>Rp {{ total_harga|floatformat:0 }}</strong>
+        </div>
+
+        <div class="summary-calc-row">
+          <span>Biaya Pengiriman</span>
+          {% if ongkir == 0 %}
+            <span class="status-pill success" style="font-size:9px; padding:2px 8px;">GRATIS ONGKIR</span>
+          {% else %}
+            <strong>Rp {{ ongkir|floatformat:0 }}</strong>
+          {% endif %}
+        </div>
+
+        <div class="summary-total-row">
+          <span style="font-size: 14px; font-weight: 600; color:var(--ink);">Total Tagihan</span>
+          <span class="summary-total-amount">Rp {{ grand_total|floatformat:0 }}</span>
+        </div>
+
+        <button type="submit" class="btn-submit-checkout" id="btnSubmitCheckout">
+          <span id="btnSubmitText">Lanjut ke Pembayaran Midtrans</span>
+          <span id="btnSubmitIcon">↗</span>
+        </button>
+
+        <div style="text-align: center; margin-top: 14px;">
+          <span style="font-size: 10px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase;">
+            🛡️ Midtrans Sandbox Gateway · Tanpa Uang Asli
+          </span>
+        </div>
+      </aside>
+    </div>
+  </form>
 </div>
 
-<form method="post">
-  {% csrf_token %}
-  <div class="checkout-grid">
-    <!-- Formulir Pengiriman & Metode Pembayaran -->
-    <div>
-      <!-- Alamat Pengiriman -->
-      <div class="content-card">
-        <h2 class="card-title">
-          <span>📍</span> Data Penerima &amp; Alamat Pengiriman
-        </h2>
-
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="id_nama">Nama Lengkap Penerima <span style="color:var(--terra);">*</span></label>
-            <input type="text" id="id_nama" name="nama_pelanggan" class="form-control" value="{{ initial_nama }}" required placeholder="Contoh: Alexandra Putri">
-          </div>
-
-          <div class="form-group">
-            <label for="id_telepon">Nomor WhatsApp / HP <span style="color:var(--terra);">*</span></label>
-            <input type="text" id="id_telepon" name="telepon" class="form-control" value="{{ initial_telp }}" required placeholder="Contoh: 081234567890">
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="id_email">Alamat Email (Untuk Bukti Pembayaran)</label>
-          <input type="email" id="id_email" name="email" class="form-control" value="{{ initial_email }}" placeholder="nama@email.com">
-        </div>
-
-        <div class="form-group">
-          <label for="id_alamat">Alamat Lengkap Pengiriman <span style="color:var(--terra);">*</span></label>
-          <textarea id="id_alamat" name="alamat_pengiriman" rows="3" class="form-control" required placeholder="Jl. Melati No. 12, Kelurahan, Kecamatan, Kota...">{{ initial_alamat }}</textarea>
-        </div>
-
-        <div class="form-group" style="margin-bottom: 0;">
-          <label for="id_catatan">Catatan Khusus untuk Bakery (Opsional)</label>
-          <input type="text" id="id_catatan" name="catatan" class="form-control" placeholder="Contoh: Tolong potong roti menjadi 10 irisan tipis">
-        </div>
-      </div>
-
-      <!-- Pilihan Metode Pembayaran Sandbox -->
-      <div class="content-card">
-        <h2 class="card-title">
-          <span>💳</span> Pilih Metode Pembayaran (Sandbox Gateway)
-        </h2>
-        <p class="body-copy" style="margin-bottom: 14px;">
-          Pilih kanal pembayaran. Anda dapat menguji seluruh skenario pembayaran simulasi pada langkah berikutnya tanpa uang asli.
-        </p>
-
-        <div class="pay-option-grid">
-          <label class="pay-option-card selected">
-            <input type="radio" name="metode_pembayaran" value="qris" checked onchange="updatePaySelect(this)">
-            <span class="pay-icon">📱</span>
-            <div>
-              <strong style="display:block; font-size:13px; color:var(--ink);">QRIS</strong>
-              <small style="color:var(--muted); font-size:10px;">GoPay, OVO, ShopeePay, Dana, BCA Mobile</small>
-            </div>
-          </label>
-
-          <label class="pay-option-card">
-            <input type="radio" name="metode_pembayaran" value="va_bca" onchange="updatePaySelect(this)">
-            <span class="pay-icon">🏦</span>
-            <div>
-              <strong style="display:block; font-size:13px; color:var(--ink);">BCA Virtual Account</strong>
-              <small style="color:var(--muted); font-size:10px;">Transfer VA Otomatis</small>
-            </div>
-          </label>
-
-          <label class="pay-option-card">
-            <input type="radio" name="metode_pembayaran" value="va_mandiri" onchange="updatePaySelect(this)">
-            <span class="pay-icon">🏛️</span>
-            <div>
-              <strong style="display:block; font-size:13px; color:var(--ink);">Mandiri Virtual Account</strong>
-              <small style="color:var(--muted); font-size:10px;">Livin' by Mandiri / ATM</small>
-            </div>
-          </label>
-
-          <label class="pay-option-card">
-            <input type="radio" name="metode_pembayaran" value="va_bri" onchange="updatePaySelect(this)">
-            <span class="pay-icon">🏧</span>
-            <div>
-              <strong style="display:block; font-size:13px; color:var(--ink);">BRI Virtual Account</strong>
-              <small style="color:var(--muted); font-size:10px;">BRIVA / BRImo</small>
-            </div>
-          </label>
-
-          <label class="pay-option-card">
-            <input type="radio" name="metode_pembayaran" value="kartu_kredit" onchange="updatePaySelect(this)">
-            <span class="pay-icon">💳</span>
-            <div>
-              <strong style="display:block; font-size:13px; color:var(--ink);">Kartu Kredit / Debit</strong>
-              <small style="color:var(--muted); font-size:10px;">Visa / Mastercard Sandbox</small>
-            </div>
-          </label>
-
-          <label class="pay-option-card">
-            <input type="radio" name="metode_pembayaran" value="gopay" onchange="updatePaySelect(this)">
-            <span class="pay-icon">🟢</span>
-            <div>
-              <strong style="display:block; font-size:13px; color:var(--ink);">GoPay E-Wallet</strong>
-              <small style="color:var(--muted); font-size:10px;">Instant E-Wallet Sandbox</small>
-            </div>
-          </label>
-        </div>
-      </div>
-    </div>
-
-    <!-- Ringkasan Checkout Kanan -->
-    <aside class="content-card" style="position: sticky; top: 96px;">
-      <h3 style="font-family: var(--serif); font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line);">
-        Ringkasan Belanja
-      </h3>
-
-      <div style="max-height: 240px; overflow-y: auto; margin-bottom: 16px;">
-        {% for item in cart_items %}
-        <div class="item-mini">
-          {% if item.foto %}
-            <img src="{{ item.foto }}" alt="{{ item.nama }}" class="item-mini-img">
-          {% else %}
-            <div class="item-mini-img" style="display:grid; place-items:center; font-size:1.4rem;">🍞</div>
-          {% endif %}
-          <div style="flex: 1;">
-            <div style="font-family: var(--serif); font-size: 14px; font-weight: 600; color: var(--ink);">{{ item.nama }}</div>
-            <div style="font-size: 11px; color: var(--muted);">{{ item.jumlah }} x Rp {{ item.harga|floatformat:0 }}</div>
-          </div>
-          <div style="font-weight: 700; font-size: 13px; color: var(--ink);">
-            Rp {{ item.subtotal|floatformat:0 }}
-          </div>
-        </div>
-        {% endfor %}
-      </div>
-
-      <div style="display:flex; justify-content:space-between; margin-bottom:12px; font-size:13px; color:var(--muted);">
-        <span>Subtotal Produk</span>
-        <strong>Rp {{ total_harga|floatformat:0 }}</strong>
-      </div>
-
-      <div style="display:flex; justify-content:space-between; margin-bottom:12px; font-size:13px; color:var(--muted);">
-        <span>Ongkos Kirim</span>
-        {% if ongkir == 0 %}
-          <span class="status-pill success">GRATIS</span>
-        {% else %}
-          <strong>Rp {{ ongkir|floatformat:0 }}</strong>
-        {% endif %}
-      </div>
-
-      <div style="border-top:1px solid var(--line); padding-top:16px; margin-top:16px; display:flex; justify-content:space-between; align-items:center;">
-        <span style="font-family: var(--serif); font-size: 16px; font-weight: 600; color:var(--ink);">Total Bayar</span>
-        <strong style="font-size: 20px; color:var(--terra-dark);">Rp {{ grand_total|floatformat:0 }}</strong>
-      </div>
-
-      <div style="margin-top: 24px;">
-        <button type="submit" class="btn btn-primary" style="width: 100%; box-sizing: border-box;">
-          Bayar dengan Sandbox <span>↗</span>
-        </button>
-      </div>
-
-      <div style="text-align: center; margin-top: 14px;">
-        <span style="font-size: 10px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase;">
-          🛡️ Sandbox Simulation (Tanpa Uang Asli)
-        </span>
-      </div>
-    </aside>
-  </div>
-</form>
-
 <script>
-  function updatePaySelect(radio) {
-    document.querySelectorAll('.pay-option-card').forEach(card => card.classList.remove('selected'));
-    radio.closest('.pay-option-card').classList.add('selected');
-  }
+  document.addEventListener('DOMContentLoaded', function() {
+    const checkoutForm = document.getElementById('checkoutForm');
+    const submitBtn = document.getElementById('btnSubmitCheckout');
+    const btnText = document.getElementById('btnSubmitText');
+    const btnIcon = document.getElementById('btnSubmitIcon');
+
+    if (checkoutForm && submitBtn) {
+      checkoutForm.addEventListener('submit', function(e) {
+        if (!checkoutForm.checkValidity()) {
+          return;
+        }
+
+        e.preventDefault();
+
+        // UI Feedback: Loading state
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = '0.85';
+        btnText.textContent = 'Menghubungkan Midtrans...';
+        btnIcon.textContent = '⏳';
+
+        const formData = new FormData(checkoutForm);
+        formData.append('ajax', '1');
+
+        fetch(checkoutForm.action || window.location.pathname, {
+          method: 'POST',
+          body: formData,
+          headers: {
+            'X-Requested-With': 'XMLHttpRequest'
+          }
+        })
+        .then(response => {
+          if (!response.ok) {
+            return response.json().then(err => { throw err; });
+          }
+          return response.json();
+        })
+        .then(data => {
+          if (data.success && data.snap_token && !data.snap_token.startsWith('MIDTRANS-DEV-')) {
+            // Panggil Pop-Up Asli Midtrans Snap Gateway!
+            if (typeof window.snap !== 'undefined' && window.snap.pay) {
+              window.snap.pay(data.snap_token, {
+                onSuccess: function(result) {
+                  window.location.href = data.finish_url + '?transaction_status=settlement&order_id=' + data.nomor_pesanan;
+                },
+                onPending: function(result) {
+                  window.location.href = data.finish_url + '?transaction_status=pending&order_id=' + data.nomor_pesanan;
+                },
+                onError: function(result) {
+                  alert('Pembayaran Midtrans gagal atau dibatalkan.');
+                  submitBtn.disabled = false;
+                  submitBtn.style.opacity = '1';
+                  btnText.textContent = 'Lanjut ke Pembayaran Midtrans';
+                  btnIcon.textContent = '↗';
+                },
+                onClose: function() {
+                  submitBtn.disabled = false;
+                  submitBtn.style.opacity = '1';
+                  btnText.textContent = 'Lanjut ke Pembayaran Midtrans';
+                  btnIcon.textContent = '↗';
+                }
+              });
+            } else if (data.redirect_url) {
+              window.location.href = data.redirect_url;
+            }
+          } else {
+            // Tangani error otentikasi Midtrans (401 / Invalid Server Key)
+            const errMsg = data.error_detail || data.error || 'Gagal memproses pembayaran ke Midtrans Sandbox. Periksa Server Key Midtrans.';
+            alert('⚠️ Midtrans Sandbox Respon: ' + errMsg + '\n\nSilakan pastikan Server Key Sandbox (diawali SB-Mid-server-) telah dipasang dengan benar.');
+            submitBtn.disabled = false;
+            submitBtn.style.opacity = '1';
+            btnText.textContent = 'Lanjut ke Pembayaran Midtrans';
+            btnIcon.textContent = '↗';
+          }
+        })
+        .catch(err => {
+          console.error('Checkout fetch error:', err);
+          const msg = (err && (err.error_detail || err.error)) ? (err.error_detail || err.error) : 'Terjadi kendala saat menghubungi server.';
+          alert('⚠️ Gagal terhubung ke Midtrans: ' + msg);
+          submitBtn.disabled = false;
+          submitBtn.style.opacity = '1';
+          btnText.textContent = 'Lanjut ke Pembayaran Midtrans';
+          btnIcon.textContent = '↗';
+        });
+      });
+    }
+  });
 </script>
 {% endblock %}

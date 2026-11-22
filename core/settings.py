@@ -10,10 +10,22 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Muat variabel environment dari file .env jika ada
+_env_path = BASE_DIR / '.env'
+if _env_path.exists():
+    with open(_env_path, 'r', encoding='utf-8') as _f:
+        for _line in _f:
+            _line = _line.strip()
+            if _line and not _line.startswith('#') and '=' in _line:
+                _k, _v = _line.split('=', 1)
+                os.environ.setdefault(_k.strip(), _v.strip())
+
 import pymysql
 pymysql.install_as_MySQLdb()
 
@@ -75,19 +87,47 @@ WSGI_APPLICATION = 'core.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'db_eccomerce',
-        'USER': 'root',
-        'PASSWORD': '201601411Ojan',
-        'HOST': '127.0.0.1',
-        'PORT': '3306',
-        'OPTIONS': {
-            'charset': 'utf8mb4',
-        },
+# ─────────────────────────────────────────────────────────────
+# SUPABASE CONFIGURATION
+# ─────────────────────────────────────────────────────────────
+SUPABASE_URL = os.environ.get('SUPABASE_URL', '')
+SUPABASE_PUBLISHABLE_KEY = os.environ.get('SUPABASE_PUBLISHABLE_KEY', '')
+SUPABASE_SECRET_KEY = os.environ.get('SUPABASE_SECRET_KEY', '')
+SUPABASE_JWKS_URL = os.environ.get('SUPABASE_JWKS_URL', '')
+
+SUPABASE_DB_HOST = os.environ.get('SUPABASE_DB_HOST', '')
+SUPABASE_DB_PASSWORD = os.environ.get('SUPABASE_DB_PASSWORD', '')
+SUPABASE_DB_PORT = os.environ.get('SUPABASE_DB_PORT', '6543')
+SUPABASE_DB_USER = os.environ.get('SUPABASE_DB_USER', 'postgres.vfmawqlfitnjyeqmzomu')
+
+if SUPABASE_DB_PASSWORD and SUPABASE_DB_HOST:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': 'postgres',
+            'USER': SUPABASE_DB_USER,
+            'PASSWORD': SUPABASE_DB_PASSWORD,
+            'HOST': SUPABASE_DB_HOST,
+            'PORT': SUPABASE_DB_PORT,
+            'OPTIONS': {
+                'sslmode': 'require',
+            },
+        }
     }
-}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.mysql',
+            'NAME': 'db_eccomerce',
+            'USER': 'root',
+            'PASSWORD': '',
+            'HOST': '127.0.0.1',
+            'PORT': '3306',
+            'OPTIONS': {
+                'charset': 'utf8mb4',
+            },
+        }
+    }
 
 
 # Password validation
@@ -141,3 +181,12 @@ STATIC_URL = 'static/'
 STATICFILES_DIRS = [
     BASE_DIR / "static",
 ]
+
+# ─────────────────────────────────────────────────────────────
+# MIDTRANS PAYMENT GATEWAY (SANDBOX MODE)
+# ─────────────────────────────────────────────────────────────
+MIDTRANS_SERVER_KEY = os.environ.get('MIDTRANS_SERVER_KEY', '')
+MIDTRANS_CLIENT_KEY = os.environ.get('MIDTRANS_CLIENT_KEY', '')
+MIDTRANS_MERCHANT_NAME = 'Lesaffrone Artisan Bakery'
+MIDTRANS_FORCE_SANDBOX = True
+

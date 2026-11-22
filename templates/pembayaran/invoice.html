@@ -324,11 +324,11 @@
         <div>
           <strong style="font-size:14px; display:block;">MENUNGGU PEMBAYARAN</strong>
           <div style="font-size:11px; opacity:0.9;">
-            Silakan selesaikan pembayaran simulator untuk memproses pesanan Anda.
+            Silakan selesaikan pembayaran melalui Midtrans Snap untuk memproses pesanan Anda.
           </div>
         </div>
       </div>
-      <a href="{% url 'payment_sandbox' pesanan.id %}" class="btn btn-primary" style="padding:6px 14px; font-size:9px;">Bayar Sekarang (Sandbox) →</a>
+      <a href="{% url 'payment_midtrans' pesanan.id %}" class="btn btn-primary" style="padding:6px 14px; font-size:9px;">Bayar Sekarang (Midtrans) →</a>
     </div>
     {% elif pesanan.status == 'dibatalkan' %}
     <div class="invoice-status-banner status-failed">
@@ -341,7 +341,7 @@
           </div>
         </div>
       </div>
-      <a href="{% url 'payment_sandbox' pesanan.id %}" class="btn-secondary" style="font-size:9px;">Ulangi Pembayaran</a>
+      <a href="{% url 'payment_midtrans' pesanan.id %}" class="btn-secondary" style="font-size:9px;">Ulangi Pembayaran (Midtrans)</a>
     </div>
     {% else %}
     <div class="invoice-status-banner status-settlement">
@@ -447,7 +447,7 @@
         <span style="font-size:1.1rem;">🛡️</span>
         <strong style="font-size:12px; color:var(--ink);">Catatan Simulasi Payment Gateway:</strong>
       </div>
-      <div>Transaksi ini dijalankan pada lingkungan <strong>Fintech Sandbox Environment Lesaffrone</strong>. Tidak ada pemotongan saldo rekening nyata. Pengurangan stok produk telah diperbarui secara otomatis di sistem database.</div>
+      <div>Transaksi diproses aman melalui <strong>Midtrans Payment Gateway</strong>. Status transaksi dan stok produk diperbarui secara real-time.</div>
     </div>
 
     <!-- Action Buttons -->
@@ -456,8 +456,8 @@
         🖨️ Cetak / Unduh PDF
       </button>
       {% if pesanan.status == 'menunggu_pembayaran' %}
-      <a href="{% url 'payment_sandbox' pesanan.id %}" class="btn btn-primary" style="background:var(--terra); border-color:var(--terra);">
-        ⚡ Buka Simulator Pembayaran
+      <a href="{% url 'payment_midtrans' pesanan.id %}" class="btn btn-primary" style="background:var(--terra); border-color:var(--terra);">
+        ⚡ Lanjutkan Pembayaran Midtrans
       </a>
       {% endif %}
       <a href="{% url 'katalog' %}" class="btn btn-primary">
