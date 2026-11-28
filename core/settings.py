@@ -196,3 +196,11 @@ MIDTRANS_CLIENT_KEY = os.environ.get('MIDTRANS_CLIENT_KEY', '')
 MIDTRANS_MERCHANT_NAME = 'Lesaffrone Artisan Bakery'
 MIDTRANS_FORCE_SANDBOX = True
 
+# ─────────────────────────────────────────────────────────────
+# AUTHENTICATION REDIRECTS
+# ─────────────────────────────────────────────────────────────
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'home'
+LOGOUT_REDIRECT_URL = 'login'
+
+

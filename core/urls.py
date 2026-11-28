@@ -40,6 +40,8 @@ urlpatterns += [
     path('pesanan/riwayat/', views_payment.riwayat_pesanan_view, name='riwayat_pesanan'),
 
     path('login/', views.loginView, name='login'),
+    path('accounts/login/', views.loginView),
+    path('accounts/logout/', views.LogoutView),
     path('register/', views.registerView, name='register'),
     path('logout/', views.LogoutView, name='logout'),
     path('app/', include(('app.urls', 'app'), namespace='app')),

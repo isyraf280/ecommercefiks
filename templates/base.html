@@ -497,16 +497,6 @@
           </select>
         {% endif %}
 
-        {% if request.user.is_authenticated %}
-          <a class="icon-btn" href="{% url 'app:dashboard' %}" title="Dashboard ({{ request.user.first_name|default:request.user.username }})" aria-label="Dashboard Akun">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.4 3.1-5.2 7-5.2s6.4 1.8 7 5.2"/></svg>
-          </a>
-        {% else %}
-          <a class="icon-btn" href="{% url 'login' %}" title="Masuk ke Akun" aria-label="Masuk Akun">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.4 3.1-5.2 7-5.2s6.4 1.8 7 5.2"/></svg>
-          </a>
-        {% endif %}
-
         <a class="icon-btn" href="{% url 'lihat_keranjang' %}" aria-label="Buka keranjang" title="Keranjang Belanja">
           <svg viewBox="0 0 24 24"><path d="M4 5h2l2.1 10.1a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L22 9H7"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
           <span class="cart-count" id="cartCount">{{ cart_total_qty|default:0 }}</span>
@@ -522,6 +512,8 @@
               <div style="padding:6px 14px 4px; font-size:8px; text-transform:uppercase; letter-spacing:.12em; color:#a69385;">Halo, {{ request.user.first_name|default:request.user.username }}</div>
               {% if request.user.is_superuser or request.user.last_name == 'Super Admin' %}
                 <a href="{% url 'app:dashboard' %}" class="user-dropdown-item" style="display:block; padding:8px 14px; color:#2c2420; text-decoration:none; font-size:11px; transition:.15s;">Dashboard Admin</a>
+              {% else %}
+                <a href="{% url 'app:dashboard' %}" class="user-dropdown-item" style="display:block; padding:8px 14px; color:#2c2420; text-decoration:none; font-size:11px; transition:.15s;">Dashboard</a>
               {% endif %}
               <a href="{% url 'riwayat_pesanan' %}" class="user-dropdown-item" style="display:block; padding:8px 14px; color:#2c2420; text-decoration:none; font-size:11px; transition:.15s;">Pesanan Saya</a>
               <div style="height:1px; background:#f0e6dc; margin:4px 0;"></div>
@@ -529,6 +521,7 @@
             </div>
           </div>
         {% else %}
+          <a href="{% url 'login' %}" class="btn btn-outline btn-small" style="padding:6px 12px; font-size:9px; border-radius:999px;">Sign In</a>
           <a href="{% url 'register' %}" class="btn btn-small" style="padding:6px 14px; font-size:9px; border-radius:999px;">Register</a>
         {% endif %}
 
