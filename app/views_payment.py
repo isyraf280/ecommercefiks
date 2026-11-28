@@ -131,15 +131,26 @@ def lihat_keranjang(request):
     for p_id, item in cart.items():
         subtotal = Decimal(str(item['harga'])) * int(item['jumlah'])
         total_harga += subtotal
+        item_slug = item.get('slug', '')
+        item_nama = item.get('nama', '')
+        item_foto = item.get('foto', '')
+        item_satuan = item.get('satuan', 'pcs')
         cart_items.append({
             'id': p_id,
-            'nama': item['nama'],
-            'slug': item['slug'],
+            'nama': item_nama,
+            'slug': item_slug,
             'harga': Decimal(str(item['harga'])),
             'jumlah': item['jumlah'],
-            'satuan': item['satuan'],
-            'foto': item.get('foto', ''),
+            'satuan': item_satuan,
+            'foto': item_foto,
             'subtotal': subtotal,
+            'produk': {
+                'nama_produk': item_nama,
+                'slug': item_slug,
+                'foto': {'url': item_foto} if item_foto else None,
+                'satuan': item_satuan,
+                'kategori': {'nama': item_satuan}
+            }
         })
 
     # Ongkir gratis jika belanja > Rp 100.000
@@ -175,15 +186,26 @@ def checkout_view(request):
     for p_id, item in cart.items():
         subtotal = Decimal(str(item['harga'])) * int(item['jumlah'])
         total_harga += subtotal
+        item_slug = item.get('slug', '')
+        item_nama = item.get('nama', '')
+        item_foto = item.get('foto', '')
+        item_satuan = item.get('satuan', 'pcs')
         cart_items.append({
             'id': p_id,
-            'nama': item['nama'],
-            'slug': item['slug'],
+            'nama': item_nama,
+            'slug': item_slug,
             'harga': Decimal(str(item['harga'])),
             'jumlah': item['jumlah'],
-            'satuan': item['satuan'],
-            'foto': item.get('foto', ''),
+            'satuan': item_satuan,
+            'foto': item_foto,
             'subtotal': subtotal,
+            'produk': {
+                'nama_produk': item_nama,
+                'slug': item_slug,
+                'foto': {'url': item_foto} if item_foto else None,
+                'satuan': item_satuan,
+                'kategori': {'nama': item_satuan}
+            }
         })
 
     ongkir = Decimal('0') if total_harga >= Decimal('100000') else Decimal('10000')

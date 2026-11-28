@@ -154,16 +154,18 @@
           <tr>
             <td>
               <div style="display: flex; align-items: center; gap: 14px;">
-                {% if item.produk.foto %}
+                {% if item.foto %}
+                  <img src="{{ item.foto }}" alt="{{ item.nama }}" class="cart-thumb" />
+                {% elif item.produk.foto %}
                   <img src="{{ item.produk.foto.url }}" alt="{{ item.produk.nama_produk }}" class="cart-thumb" />
                 {% else %}
                   <div class="cart-thumb" style="display:grid; place-items:center; font-size: 24px;">🍞</div>
                 {% endif %}
                 <div>
                   <div class="cart-item-name">
-                    <a href="{% url 'detail_produk' item.produk.slug %}">{{ item.produk.nama_produk }}</a>
+                    <a href="{% url 'detail_produk' item.slug %}">{{ item.nama }}</a>
                   </div>
-                  <span class="product-tag" style="position:static; display:inline-block; font-size:8px; padding:3px 8px;">{{ item.produk.kategori.nama|default:item.produk.kategori.nama_kategori|default:"Artisan" }}</span>
+                  <span class="product-tag" style="position:static; display:inline-block; font-size:8px; padding:3px 8px;">{{ item.satuan|default:"Artisan" }}</span>
                 </div>
               </div>
             </td>
@@ -172,16 +174,16 @@
             </td>
             <td style="text-align: center;">
               <div class="qty-ctrl">
-                <a href="{% url 'kurangi_keranjang' item.produk.slug %}" title="Kurangi">−</a>
+                <a href="{% url 'kurangi_keranjang' item.slug %}" title="Kurangi">−</a>
                 <span>{{ item.jumlah }}</span>
-                <a href="{% url 'tambah_keranjang' item.produk.slug %}" title="Tambah">＋</a>
+                <a href="{% url 'tambah_keranjang' item.slug %}" title="Tambah">＋</a>
               </div>
             </td>
             <td style="font-size: 13px; font-weight: 700; color: var(--terra);">
               Rp {{ item.subtotal|floatformat:0 }}
             </td>
             <td style="text-align: center;">
-              <a href="{% url 'hapus_keranjang' item.produk.slug %}" onclick="return confirm('Hapus {{ item.produk.nama_produk }} dari keranjang?')" style="color: #a89485; font-size: 14px; padding: 6px;" title="Hapus item">
+              <a href="{% url 'hapus_keranjang' item.slug %}" onclick="return confirm('Hapus {{ item.nama }} dari keranjang?')" style="color: #a89485; font-size: 14px; padding: 6px;" title="Hapus item">
                 ✕
               </a>
             </td>
