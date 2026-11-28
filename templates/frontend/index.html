@@ -689,12 +689,13 @@
             <div><i>✉</i><span><b>Write us a note</b>hello@lesaffrone.com · +62 812 3456 7890</span></div>
           </div>
         </div>
-        <form class="contact-form" id="contactForm" onsubmit="event.preventDefault(); alert('Terima kasih atas pesan Anda! Tim Lesaffrone akan membalas dengan hangat.'); this.reset();">
-          <div class="field"><label for="contactName">Your name</label><input id="contactName" name="name" placeholder="How should we call you?" required/></div>
-          <div class="field"><label for="contactEmail">Email address</label><input id="contactEmail" name="email" type="email" placeholder="you@example.com" required/></div>
-          <div class="field full"><label for="contactTopic">What is this about?</label><select id="contactTopic"><option>General enquiry</option><option>Custom order</option><option>Partnership</option><option>Feedback</option></select></div>
-          <div class="field full"><label for="contactMessage">Your little note</label><textarea id="contactMessage" rows="3" placeholder="Tell us what's on your mind..." required></textarea></div>
-          <button class="btn" type="submit">Send your note <span>↗</span></button>
+        <form class="contact-form" id="contactForm" method="POST" action="{% url 'contact' %}">
+          {% csrf_token %}
+          <div class="field"><label for="contactName">Nama Lengkap</label><input id="contactName" name="name" value="{{ request.user.first_name|default:request.user.username }}" placeholder="Bagaimana kami memanggil Anda?" required/></div>
+          <div class="field"><label for="contactEmail">Alamat Email</label><input id="contactEmail" name="email" type="email" value="{{ request.user.email }}" placeholder="nama@email.com" required/></div>
+          <div class="field full"><label for="contactTopic">Topik Pertanyaan</label><select id="contactTopic" name="topic"><option value="Pertanyaan Umum & Menu">Pertanyaan Umum & Menu</option><option value="Pesanan Khusus / Hampers Acara">Pesanan Khusus / Hampers Acara</option><option value="Kerja Sama & Katering">Kerja Sama & Katering</option><option value="Umpan Balik & Masukan">Umpan Balik & Masukan</option></select></div>
+          <div class="field full"><label for="contactMessage">Catatan atau Pesan Anda</label><textarea id="contactMessage" name="message" rows="3" placeholder="Tuliskan apa yang ada di pikiran Anda..." required></textarea></div>
+          <button class="btn" type="submit">Kirim Catatan <span>↗</span></button>
         </form>
       </div>
     </section>

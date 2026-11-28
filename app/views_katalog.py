@@ -3,7 +3,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from app.decorators_admin import admin_required
-from .models import Produk, KategoriProduk
+from .models import Produk, KategoriProduk, CatatanKontak
 from .form_produk import FormProduk, FormKategori
 
 
@@ -433,7 +433,25 @@ def journal_page(request):
 
 
 def contact_page(request):
-    """Halaman Contact / Kontak Lesaffrone"""
+    """Halaman Contact / Kontak Lesaffrone & Penanganan Kirim Catatan ke Database"""
+    if request.method == 'POST':
+        nama = request.POST.get('name', '').strip()
+        email = request.POST.get('email', '').strip()
+        topik = request.POST.get('topic', '').strip() or 'Pertanyaan Umum & Menu'
+        pesan = request.POST.get('message', '').strip()
+
+        if nama and email and pesan:
+            CatatanKontak.objects.create(
+                nama=nama,
+                email=email,
+                topik=topik,
+                pesan=pesan,
+            )
+            messages.success(request, f'Terima kasih, {nama}! Catatan dan pesan Anda telah berhasil tersimpan di sistem kami. Tim Lesaffrone akan segera membaca dan meresponsnya.')
+            return redirect('contact')
+        else:
+            messages.warning(request, 'Mohon lengkapi semua bidang pada formulir sebelum mengirim catatan.')
+
     context = {
         'title': 'Contact Us — Lesaffrone Artisan Bakery',
         'heading': 'Say Hello, Buttercup',

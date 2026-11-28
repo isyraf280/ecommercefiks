@@ -36,27 +36,28 @@
         </div>
       </div>
 
-      <form class="contact-form" id="contactForm" onsubmit="event.preventDefault(); alert('Terima kasih atas pesan Anda! Tim Lesaffrone akan segera menghubungi Anda.'); this.reset();" style="border-radius: var(--radius);">
+      <form class="contact-form" id="contactForm" method="POST" action="{% url 'contact' %}" style="border-radius: var(--radius);">
+        {% csrf_token %}
         <div class="field">
           <label for="contactName">Nama Lengkap</label>
-          <input id="contactName" name="name" placeholder="Bagaimana kami memanggil Anda?" required />
+          <input id="contactName" name="name" value="{{ request.user.first_name|default:request.user.username }}" placeholder="Bagaimana kami memanggil Anda?" required />
         </div>
         <div class="field">
           <label for="contactEmail">Alamat Email</label>
-          <input id="contactEmail" name="email" type="email" placeholder="nama@email.com" required />
+          <input id="contactEmail" name="email" type="email" value="{{ request.user.email }}" placeholder="nama@email.com" required />
         </div>
         <div class="field full">
           <label for="contactTopic">Topik Pertanyaan</label>
-          <select id="contactTopic">
-            <option>Pertanyaan Umum & Menu</option>
-            <option>Pesanan Khusus / Hampers Acara</option>
-            <option>Kerja Sama & Katering</option>
-            <option>Umpan Balik & Masukan</option>
+          <select id="contactTopic" name="topic">
+            <option value="Pertanyaan Umum & Menu">Pertanyaan Umum & Menu</option>
+            <option value="Pesanan Khusus / Hampers Acara">Pesanan Khusus / Hampers Acara</option>
+            <option value="Kerja Sama & Katering">Kerja Sama & Katering</option>
+            <option value="Umpan Balik & Masukan">Umpan Balik & Masukan</option>
           </select>
         </div>
         <div class="field full">
           <label for="contactMessage">Catatan atau Pesan Anda</label>
-          <textarea id="contactMessage" rows="4" placeholder="Tuliskan apa yang ada di pikiran Anda..." required></textarea>
+          <textarea id="contactMessage" name="message" rows="4" placeholder="Tuliskan apa yang ada di pikiran Anda..." required></textarea>
         </div>
         <button class="btn" type="submit">Kirim Catatan <span>↗</span></button>
       </form>

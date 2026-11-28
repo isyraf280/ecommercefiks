@@ -329,3 +329,22 @@ class TransaksiPaymentGateway(models.Model):
 
     def __str__(self):
         return f"{self.transaction_id} [{self.get_status_transaksi_display()}] - {self.pesanan.nomor_pesanan}"
+
+
+class CatatanKontak(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    nama = models.CharField(max_length=150, verbose_name="Nama Lengkap")
+    email = models.EmailField(verbose_name="Alamat Email")
+    topik = models.CharField(max_length=100, default="Pertanyaan Umum & Menu", verbose_name="Topik Pertanyaan")
+    pesan = models.TextField(verbose_name="Catatan atau Pesan")
+    waktu_kirim = models.DateTimeField(default=timezone.now, verbose_name="Waktu Kirim")
+    dibaca = models.BooleanField(default=False, verbose_name="Sudah Dibaca")
+
+    class Meta:
+        verbose_name = "Catatan Kontak"
+        verbose_name_plural = "Catatan Kontak"
+        ordering = ['-waktu_kirim']
+
+    def __str__(self):
+        return f"{self.nama} ({self.topik}) - {self.waktu_kirim.strftime('%d/%m/%Y %H:%M')}"
+

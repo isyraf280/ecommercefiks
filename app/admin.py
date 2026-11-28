@@ -1,10 +1,20 @@
 from django.contrib import admin
-from .models import UserPengguna, UserAdmin, Provinsi, Produk, KategoriProduk
+from .models import UserPengguna, UserAdmin, Provinsi, Produk, KategoriProduk, CatatanKontak
 
 # Register your models here.
 admin.site.register(UserPengguna)
 admin.site.register(UserAdmin)
 admin.site.register(Provinsi)
+
+
+@admin.register(CatatanKontak)
+class CatatanKontakAdmin(admin.ModelAdmin):
+    list_display = ['nama', 'email', 'topik', 'waktu_kirim', 'dibaca']
+    list_filter = ['dibaca', 'topik', 'waktu_kirim']
+    search_fields = ['nama', 'email', 'pesan']
+    list_editable = ['dibaca']
+    ordering = ['-waktu_kirim']
+
 
 
 @admin.register(KategoriProduk)
